@@ -31,50 +31,30 @@ resource "aws_route_table_association" "public_assoc" {
   subnet_id      = aws_subnet.public.id
   route_table_id = aws_route_table.public_rt.id
 }
-resource "aws_key_pair" "practice_key" {
-  key_name   = var.key_name
-  public_key = file(pathexpand(var.key_file_path))
 
-}
+
 
 resource "aws_subnet" "public" {
-  vpc_id     = aws_vpc.practice_vpc.id
-  cidr_block = var.public_subnet_cidr
+  vpc_id            = aws_vpc.practice_vpc.id
+  cidr_block        = var.public_subnet_cidr
+  availability_zone = "ap-south-1a"
 }
 
 resource "aws_subnet" "private" {
   vpc_id     = aws_vpc.practice_vpc.id
   cidr_block = var.private_subnet_cidr
 }
-
-resource "aws_security_group" "public_sg" {
-  name   = "practice public ec2 sg"
-  vpc_id = aws_vpc.practice_vpc.id
-  ingress {
-    description = "to allow ssh traffic"
-    from_port   = 22
-    to_port     = 22
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-  ingress {
-    description = "to allow http traffic "
-    from_port   = 80
-    to_port     = 80
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-
-  }
-
-
+resource "aws_subnet" "public2" {
+  vpc_id            = aws_vpc.practice_vpc.id
+  cidr_block        = var.public_subnet2_cidr
+  availability_zone = "ap-south-1b"
 }
 
-resource "aws_instance" "public-ec2" {
-  ami                         = data.aws_ami.ubuntu.id
-  instance_type               = var.instance_type
-  subnet_id                   = aws_subnet.public.id
-  key_name                    = aws_key_pair.practice_key.key_name
-  associate_public_ip_address = true
-  vpc_security_group_ids      = [aws_security_group.public_sg.id]
 
+
+
+
+resource "aws_route_table_association" "public_assoc2" {
+  subnet_id      = aws_subnet.public2.id
+  route_table_id = aws_route_table.public_rt.id
 }
