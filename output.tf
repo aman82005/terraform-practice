@@ -21,3 +21,11 @@ output "ami_id" {
 output "public_ip" {
   value = aws_instance.public-ec2.public_ip
 }
+output "public_subnet2_id" {
+value = aws_subnet.public2.id 
+}
+
+output "alb_dns_name" {
+  description = "Application Load Balancer DNS"
+  value       = aws_lb.practice_alb.dns_name
+}
